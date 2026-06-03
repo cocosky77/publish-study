@@ -1,0 +1,133 @@
+@use "index" as s;
+@use "common-mixins" as c;
+
+/* ============================================================
+   ▶ Global classes (globals.scss에서만 로드)
+============================================================ */
+.section-head {
+  @include s.flex-column;
+  gap: clamp(16px, 2vw, 30px);
+
+  &__label {
+    @include s.flex-start;
+    gap: clamp(6px, 0.5vw, 8px);
+    font-family: var(--font-poppins), sans-serif;
+    @include s.font(12px, 16px, 500);
+    color: s.$color-blue;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__dot {
+    flex-shrink: 0;
+    width: clamp(6px, 0.5vw, 8px);
+    height: clamp(6px, 0.5vw, 8px);
+    background-color: s.$color-blue;
+    border-radius: 50%;
+  }
+
+  &__title {
+    @include s.font(26px, 48px, 700);
+    font-family: "Spoqa Han Sans Neo";
+
+    p {
+      margin: 0;
+    }
+
+    span {
+      color: s.$color-blue;
+    }
+  }
+
+  &--on-dark &__title {
+    color: s.$color-white;
+  }
+
+  &--on-light &__title {
+    color: s.$color-black;
+  }
+
+  &--compact-mobile {
+    @include s.lg {
+      gap: 8px;
+
+      .section-head__title {
+        font-size: clamp(20px, 5.3vw, 26px);
+        line-height: clamp(28px, 7.4vw, 36px);
+      }
+    }
+  }
+}
+
+.btn-pill {
+  @include c.btn-pill-base;
+
+  &:hover {
+    background-color: s.$color-blue;
+    border-color: s.$color-blue;
+    color: s.$color-white;
+  }
+
+  &--bounce {
+    animation: btn-bounce-tok 3s ease-in-out 1.8s infinite;
+  }
+
+  &--hover-invert:hover {
+    background-color: s.$color-white;
+    border-color: transparent;
+    color: s.$color-black;
+  }
+
+  &--fluid-mobile {
+    @include s.lg {
+      min-width: 0;
+      padding: 10px 16px;
+      font-size: 12px;
+      line-height: 18px;
+    }
+  }
+}
+
+.btn-pill-wrap {
+  &--center-mobile {
+    @include s.lg {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+}
+
+.anim-nav-enter {
+  opacity: 0;
+  animation: slide-down-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-fade-up {
+  opacity: 0;
+  animation: slide-up-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.anim-delay-450 {
+  animation-delay: 0.45s;
+}
+
+.anim-delay-700 {
+  animation-delay: 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-nav-enter,
+  .anim-fade-up,
+  .btn-pill--bounce {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

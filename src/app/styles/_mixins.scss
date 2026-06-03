@@ -1,0 +1,180 @@
+@use "./variables" as s;
+
+/* ============================================================
+   ▶ Font Style (size + line-height / weight)
+============================================================ */
+
+@mixin font($min-size, $max-or-weight: null, $weight: null) {
+  $max-size: null;
+
+  // 두 번째가 weight일 경우
+  @if $max-or-weight ==
+    400 or
+    $max-or-weight ==
+    500 or
+    $max-or-weight ==
+    600 or
+    $max-or-weight ==
+    700 or
+    $max-or-weight ==
+    800
+  {
+    $weight: $max-or-weight;
+  } @else if $max-or-weight != null {
+    $max-size: $max-or-weight;
+  }
+
+  // font-size & line-height
+  @if $max-size == null {
+    font-size: $min-size;
+    line-height: s.auto-line($min-size);
+  } @else {
+    font-size: clamp(#{$min-size}, s.px-to-vw($max-size), #{$max-size});
+    line-height: clamp(#{s.auto-line($min-size)}, s.px-to-vw(s.auto-line($max-size)), #{s.auto-line($max-size)});
+  }
+
+  // font-weight (있을 때만)
+  @if $weight != null {
+    font-weight: $weight;
+  }
+}
+
+/* ============================================================
+   ▶ Media Query Mixins
+============================================================ */
+// ultra-wide (≥2560px)
+@mixin max {
+  @media (min-width: calc(#{s.$responsive-max} + 1px)) {
+    @content;
+  }
+}
+/* big desktop (≥1920px) */
+@mixin xxxl {
+  @media (max-width: s.$responsive-xxxl) {
+    @content;
+  }
+}
+/* desktop (≤1560px) */
+@mixin xxl {
+  @media (max-width: s.$responsive-xxl) {
+    @content;
+  }
+}
+/* mini-desktop ~ big-tablet (≤1200px) */
+@mixin xl {
+  @media (max-width: s.$responsive-xl) {
+    @content;
+  }
+}
+/* tablet (≤1024px) */
+@mixin lg {
+  @media (max-width: s.$responsive-lg) {
+    @content;
+  }
+}
+/* mini-tablet ~ mobile (≤768px) */
+@mixin md {
+  @media (max-width: s.$responsive-md) {
+    @content;
+  }
+}
+/* mobile (≤400px, 최소 320px 대응) */
+@mixin sm {
+  @media (max-width: s.$responsive-sm) {
+    @content;
+  }
+}
+
+/* ============================================================
+   ▶ Flex Layout
+============================================================ */
+// 좌 정렬, 가운데 맞춤
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+}
+// 좌 정렬, 좌우 맞춤
+@mixin flex-start-full {
+  display: flex;
+  align-items: stretch;
+}
+// 좌 나란히 정렬, 자동 줄바꿈
+@mixin flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+// 좌우 정렬, 가운데 맞춤
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+// 하단 정렬
+@mixin flex-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+// 세로 정렬
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+// 세로 정렬, 가운데 맞춤
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+// 정가운데 정렬
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+// 초기화 : 세로 정렬로 변경, 좌 정렬
+@mixin clear-flex-column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+// 초기화 : 가로 정렬로 변경, 가운데 맞춤
+@mixin clear-flex-row {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* ============================================================
+   ▶ Ellipsis
+============================================================ */
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@mixin clear-ellipsis {
+  overflow: visible !important;
+  text-overflow: initial !important;
+}
+
+/* ============================================================
+   ▶ Web Accessibility
+============================================================ */
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   ▶ Tabular Numbers
+============================================================ */
+@mixin num-fixed {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

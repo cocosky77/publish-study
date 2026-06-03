@@ -1,0 +1,340 @@
+@use "../index" as s;
+@use "../common-mixins" as c;
+@use "../animations";
+
+@keyframes bar-grow-up {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bar-value-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes trend-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ilkook2 {
+  @include c.section-shell;
+
+  gap: clamp(20px, 2.7vw, 40px);
+  background-color: #f0f1f6;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+
+  .nav,
+  .text,
+  .graph,
+  .right {
+    opacity: 0;
+  }
+
+  &.is-visible {
+    .nav {
+      animation: slide-down-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .text {
+      animation: slide-up-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .graph {
+      animation: slide-up-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
+
+    .right {
+      animation: slide-up-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+    }
+
+    .bar-fill {
+      animation: bar-grow-up var(--bar-grow-duration) linear var(--bar-grow-delay) forwards;
+    }
+
+    .bar-value {
+      animation: bar-value-fade-in 0.45s ease-out var(--bar-value-delay) forwards;
+    }
+
+    .trend-line-bg,
+    .trend-line-fg {
+      stroke-dasharray: var(--trend-path-length, 1);
+      stroke-dashoffset: var(--trend-path-length, 1);
+      animation: trend-draw var(--trend-reveal-duration, 900ms) linear var(--trend-reveal-delay, 0ms) forwards;
+    }
+
+    .trend-chart-revealed .trend-line-bg,
+    .trend-chart-revealed .trend-line-fg {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+
+    .trend-chart-revealed .trend-arrow-marker {
+      opacity: 1;
+      animation: none;
+    }
+  }
+
+  .content {
+    @include s.flex-between;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+    gap: 40px;
+  }
+
+  .left {
+    @include s.flex-column;
+    flex: 1;
+    min-height: 0;
+    justify-content: space-between;
+    gap: clamp(40px, 5vh, 72px);
+
+    @media (max-width: 1023px) {
+      justify-content: flex-start;
+      gap: clamp(24px, 3vw, 40px);
+    }
+
+    .text {
+      @include s.flex-column;
+      gap: clamp(16px, 2.7vw, 40px);
+
+      .des {
+        @include s.font(14px, 22px, 400);
+        color: s.$color-black;
+        font-family: "Spoqa Han Sans Neo";
+      }
+    }
+
+    .graph {
+      width: 100%;
+      padding: clamp(16px, 2vw, 30px) clamp(16px, 3.3vw, 48px);
+      border: 1px solid #a8bdec;
+      background: linear-gradient(90deg, #d6e1ff 0%, #f0f1f6 100%);
+
+      @media (min-width: 1024px) {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: clamp(280px, 36vh, 500px);
+      }
+    }
+
+    .graph-title {
+      @include s.font(14px, 20px, 700);
+      color: s.$color-blue;
+      font-family: var(--font-poppins), sans-serif;
+    }
+
+    // .graph-header {
+    //   margin-bottom: clamp(24px, 3vw, 40px);
+    // }
+
+    .graph-unit {
+      @include s.font(12px, 16px, 400);
+      color: s.$color-b-o50;
+      font-family: "Spoqa Han Sans Neo";
+    }
+
+    .chart {
+      --bar-max-height: clamp(120px, 14vw, 160px);
+      position: relative;
+      height: auto;
+
+      @media (min-width: 1024px) {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        --bar-max-height: clamp(140px, 16vh, 240px);
+      }
+    }
+
+    .bars {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: clamp(12px, 2vw, 24px);
+
+      @media (min-width: 1024px) {
+        flex: 1;
+        min-height: 0;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 20px;
+        left: 0;
+        z-index: 1;
+        border-bottom: 1px solid s.$color-b-o20;
+        pointer-events: none;
+      }
+    }
+
+    .trend-chart {
+      position: absolute;
+      inset: 0 0 20px;
+      z-index: 3;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .trend-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .trend-line-bg {
+      stroke: #dae4fd;
+      stroke-width: clamp(6px, 1vw, 12px);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.45;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .trend-line-fg {
+      stroke-width: clamp(5px, 0.85vw, 10px);
+      stroke-linecap: butt;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 1px 4px rgba(55, 118, 255, 0.35));
+    }
+
+    .trend-arrow-marker {
+      stroke-width: clamp(5px, 0.85vw, 10px);
+      vector-effect: non-scaling-stroke;
+      opacity: 0;
+      animation: trend-arrow-fade-in 0.3s ease forwards;
+    }
+
+    @keyframes trend-arrow-fade-in {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .bar-item {
+      @include s.flex-column;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      // gap: 8px;
+    }
+
+    .bar-value {
+      @include s.font(16px, 24px, 700);
+      flex-shrink: 0;
+      opacity: 0;
+      color: s.$color-gray-800;
+      font-family: "Spoqa Han Sans Neo", "Spoqa Han Sans", sans-serif;
+    }
+
+    .bar-item-highlight {
+      .bar-value {
+        @include s.font(24px, 36px, 700);
+        color: s.$color-blue;
+      }
+    }
+
+    .bar-track {
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      max-width: clamp(56px, 7vw, 140px);
+      height: auto;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 5px 5px 0 0;
+      transform: scaleY(0);
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+
+    .bar-year {
+      @include s.font(12px, 20px, 400);
+      flex-shrink: 0;
+      color: s.$color-b-o50;
+      font-family: "Spoqa Han Sans Neo", "Spoqa Han Sans", sans-serif;
+    }
+  }
+  .right {
+    display: flex;
+    flex-shrink: 1;
+    align-self: stretch;
+    width: clamp(160px, 28vw, 560px);
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+
+    img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 1023px) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .text,
+    .graph,
+    .right {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .bar-fill {
+      transform: scaleY(1);
+      animation: none;
+    }
+
+    .bar-value {
+      opacity: 1;
+      animation: none;
+    }
+
+    .trend-line-bg,
+    .trend-line-fg {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+
+    .trend-arrow-marker {
+      opacity: 1;
+      animation: none;
+    }
+  }
+}

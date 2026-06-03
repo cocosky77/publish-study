@@ -1,0 +1,190 @@
+@use "../index" as s;
+@use "../common-mixins" as c;
+@use "../animations";
+
+.ilkook5 {
+  @include c.section-shell;
+
+  gap: clamp(40px, 5.5vw, 80px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .nav,
+  .hero,
+  .card {
+    opacity: 0;
+  }
+
+  &.is-visible {
+    .nav {
+      animation: slide-down-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero {
+      animation: slide-up-fade-gentle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .card {
+      animation: slide-up-fade-gentle var(--card-enter-duration, 900ms) cubic-bezier(0.22, 1, 0.36, 1)
+        var(--card-enter-delay, 550ms) forwards;
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: clamp(24px, 2.7vw, 40px);
+    overflow: hidden;
+  }
+
+  .hero {
+    flex-shrink: 0;
+    @include s.flex-column;
+    align-items: flex-start;
+    gap: clamp(20px, 2.7vw, 40px);
+    max-width: min(100%, 920px);
+  }
+
+  .title {
+    width: 100%;
+    max-width: clamp(280px, 52vw, 640px);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .des {
+    margin: 0;
+    @include s.font(14px, 24px, 400);
+    line-height: 1.6;
+    color: s.$color-b-o60;
+    font-family: "Spoqa Han Sans Neo", sans-serif;
+  }
+
+  .cards {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 1.3vw, 20px);
+    margin: 0;
+    list-style: none;
+
+    @include s.md {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    @include s.flex-column;
+    justify-content: center;
+    gap: clamp(4px, 1.1vw, 16px);
+    min-height: clamp(100px, 12vh, 140px);
+    padding: clamp(16px, 2vw, 24px);
+    background-color: s.$color-white;
+    border: 1px solid #bababa;
+  }
+
+  .cardWithQr {
+    flex-direction: row;
+    align-items: stretch;
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+
+  .cardMain {
+    flex: 1;
+    min-width: 0;
+    @include s.flex-column;
+    justify-content: center;
+    gap: clamp(4px, 1.1vw, 16px);
+  }
+
+  .cardLabel {
+    margin: 0;
+    @include s.font(14px, 18px, 700);
+    color: s.$color-b-o60;
+    font-family: var(--font-poppins), sans-serif;
+  }
+
+  .cardBody {
+    min-width: 0;
+  }
+
+  .cardText {
+    margin: 0;
+    @include s.font(16px, 20px, 700);
+    line-height: 1.5;
+    color: s.$color-black;
+    font-family: "Spoqa Han Sans Neo", sans-serif;
+  }
+
+  .cardLink {
+    @include s.font(14px, 18px, 700);
+    color: s.$color-black;
+    font-family: "Spoqa Han Sans Neo", sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .exportIcon {
+    display: block;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .qrBox {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(56px, 10vw, 80px);
+    align-self: stretch;
+  }
+
+  .qr {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .phoneNumber {
+    font-weight: 700;
+    color: s.$color-black;
+  }
+
+  .phoneHours {
+    font-weight: 400;
+    font-size: clamp(14px, 1.1vw, 16px);
+    color: s.$color-b-o60;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.is-visible {
+      .nav,
+      .hero,
+      .card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}

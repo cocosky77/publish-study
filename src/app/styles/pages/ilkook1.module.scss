@@ -1,0 +1,41 @@
+@use "../index" as s;
+@use "../common-mixins" as c;
+
+.ilkook1 {
+  @include c.section-shell;
+
+  background-color: #000;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .main {
+    @include s.flex-column-center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+    gap: clamp(40px, 4.8vw, 70px);
+  }
+
+  .text {
+    @include s.flex-column-center;
+    gap: clamp(16px, 2.7vw, 40px);
+
+    .sub {
+      @include s.font(14px, 30px, 500);
+      color: s.$color-w-o90;
+      font-family: "Spoqa Han Sans";
+    }
+
+    .title {
+      width: 100%;
+      max-width: clamp(251px, 78.2vw, 1127px);
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+}

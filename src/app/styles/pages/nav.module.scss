@@ -1,0 +1,24 @@
+@use "../index" as s;
+
+.nav {
+  @include s.flex-between;
+}
+
+.title {
+  @include s.font(14px, 24px, 400);
+  color: s.$color-w-o50;
+  font-family: "Paperlody";
+}
+
+.number {
+  @include s.font(14px, 24px, 400);
+  color: s.$color-w-o50;
+  font-family: "Spoqa Han Sans";
+}
+
+.inactive {
+  .title,
+  .number {
+    color: s.$color-b-o50;
+  }
+}

@@ -1,0 +1,96 @@
+/* ============================================================
+   ▶ Variables Design Guide
+   - Dart Sass 2.0 : Slash(/) deprecated 대응
+   - math.div() 사용 코드 추가 12.05
+============================================================ */
+@use "sass:math"; // sass 2.0 대응 모듈
+
+/* -------------------- Color Palette -------------------- */
+// Primary Color
+$color-primary: #22a3ff;
+$color-primary-dark: #3a9de3;
+$color-primary-light: #53b7ff;
+
+// Background Color
+$color-bg: linear-gradient(154deg, #000 4.97%, #222 77.35%);
+
+// Secondary Color
+$color-secondary-dark: #22445c;
+
+// Variable Color
+$color-red: #ff2525;
+$color-red-dark: #ef2d2d;
+$color-yellow-dark: #ffa21f;
+$color-inactive-dark: #24333e;
+$color-gold: #ffd037;
+$color-silver: #a8a8a8;
+$color-bronze: #c4783a;
+$color-blue: #2563eb;
+
+// Gray Scale
+$color-white: #fff;
+$color-black: #000;
+$color-gray-100: #ebebeb; // SongDetail 소개/가사 텍스트
+$color-gray-300: #bbb;
+$color-gray-400: #a8a8a8;
+$color-gray-500: #959595;
+$color-gray-600: #767676;
+$color-gray-700: #4b4b4b;
+$color-gray-800: #303030;
+$color-gray-900: #181818;
+
+// Opacity
+$color-w-o05: rgba(255, 255, 255, 0.05);
+$color-w-o10: rgba(255, 255, 255, 0.1);
+$color-w-o20: rgba(255, 255, 255, 0.2);
+$color-w-o30: rgba(255, 255, 255, 0.3);
+$color-w-o40: rgba(255, 255, 255, 0.4);
+$color-w-o50: rgba(255, 255, 255, 0.5);
+$color-w-o60: rgba(255, 255, 255, 0.6);
+$color-w-o70: rgba(255, 255, 255, 0.7);
+$color-w-o80: rgba(255, 255, 255, 0.8);
+$color-w-o90: rgba(255, 255, 255, 0.9);
+$color-b-o05: rgba(0, 0, 0, 0.05);
+$color-b-o10: rgba(0, 0, 0, 0.1);
+$color-b-o20: rgba(0, 0, 0, 0.2);
+$color-b-o50: rgba(0, 0, 0, 0.5);
+$color-b-o60: rgba(0, 0, 0, 0.6);
+$color-b-o70: rgba(0, 0, 0, 0.7);
+$color-b-o80: rgba(0, 0, 0, 0.8);
+$color-b-o90: rgba(0, 0, 0, 0.9);
+
+/* -------------------- Typography -------------------- */
+// 기준 해상도
+$base-width: 1440px;
+
+// pw → vw 변환
+@function px-to-vw($px, $base: $base-width) {
+  // @return ($px * 100 / $base) * 1vw;
+  @return math.div($px * 100, $base) * 1vw;
+}
+
+// line-height 자동 계산
+@function auto-line($size) {
+  @if $size < 30 {
+    @return $size + 8px;
+  } @else {
+    @return $size + 10px;
+  }
+}
+
+// weight
+$fw-400: 400;
+$fw-500: 500;
+$fw-600: 600;
+$fw-700: 700;
+$fw-800: 800;
+
+/* -------------------- Responsive (breakpoint) -------------------- */
+// desktop : (1920 ~ 1561 / 1201 / 1025), tablet : (768 ~ 1024), mobile : ( ~ 400 / ~ 767)
+$responsive-max: 1921px;
+$responsive-xxxl: 1920px;
+$responsive-xxl: 1560px;
+$responsive-xl: 1200px;
+$responsive-lg: 1024px;
+$responsive-md: 768px;
+$responsive-sm: 400px;

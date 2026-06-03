@@ -1,0 +1,180 @@
+@use "../index" as s;
+@use "../common-mixins" as c;
+@use "../animations";
+
+.ilkook4 {
+  @include c.section-shell;
+
+  gap: clamp(20px, 2.7vw, 40px);
+  background-color: #f0f1f6;
+
+  .nav,
+  .head,
+  .visual,
+  .stat {
+    opacity: 0;
+  }
+
+  &.is-visible {
+    .nav {
+      animation: slide-down-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .head {
+      animation: slide-up-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+
+    .visual {
+      animation: slide-up-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+    }
+
+    .stat {
+      animation: slide-up-fade-gentle var(--stat-enter-duration, 900ms) cubic-bezier(0.22, 1, 0.36, 1)
+        var(--stat-enter-delay, 550ms) forwards;
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: clamp(24px, 4.1vw, 60px);
+    overflow: hidden;
+  }
+
+  .head {
+    @include s.flex-column;
+    align-items: center;
+    flex-shrink: 0;
+    gap: clamp(16px, 2vw, 30px);
+    text-align: center;
+
+    :global(.section-head) {
+      align-items: center;
+      width: 100%;
+    }
+
+    :global(.section-head__label) {
+      justify-content: center;
+    }
+
+    :global(.section-head__title) {
+      text-align: center;
+    }
+
+    .des {
+      margin: 0;
+      @include s.font(14px, 22px, 400);
+      line-height: 1.6;
+      color: s.$color-b-o80;
+      font-family: "Spoqa Han Sans Neo", sans-serif;
+    }
+  }
+
+  /* 데스크톱: 이미지(좌) + 스탯 2×2(우) */
+  .main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: clamp(8px, 1.3vw, 20px);
+    grid-template-columns: minmax(0, 1.05fr) repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "visual stat1 stat3"
+      "visual stat2 stat4";
+
+    @include s.md {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vw, 12px);
+    }
+  }
+
+  .visual {
+    grid-area: visual;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    padding-right: clamp(12px, 1.3vw, 20px);
+    @include s.md {
+      display: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .stats {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include s.md {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.2vw, 12px);
+    }
+  }
+
+  .stat {
+    @include s.flex-column;
+    justify-content: center;
+    gap: clamp(8px, 2.7vw, 40px);
+    padding: clamp(12px, 2.7vw, 40px) clamp(16px, 2.7vw, 40px);
+    min-height: 0;
+    background-color: s.$color-white;
+    border-left: clamp(4px, 0.4vw, 6px) solid s.$color-blue;
+
+    @include s.md {
+      order: var(--stat-order, 0);
+      grid-area: auto;
+    }
+  }
+
+  .statLabel {
+    margin: 0;
+    @include s.font(14px, 20px, 700);
+    color: s.$color-b-o60;
+    font-family: var(--font-poppins), sans-serif;
+  }
+
+  .statValueWrapper {
+    @include s.flex-column;
+    gap: clamp(4px, 0.5vw, 8px);
+
+    .statValue {
+      margin: 0;
+      @include s.font(30px, 60px, 700);
+      color: s.$color-black;
+      font-family: "Spoqa Han Sans Neo", sans-serif;
+      font-variant-numeric: tabular-nums;
+      @include s.num-fixed;
+    }
+
+    .statDes {
+      margin: 0;
+      @include s.font(14px, 20px, 400);
+      color: s.$color-b-o60;
+      font-family: "Spoqa Han Sans Neo", sans-serif;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.is-visible {
+      .nav,
+      .head,
+      .visual,
+      .stat {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}

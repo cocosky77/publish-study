@@ -1,0 +1,180 @@
+@use "../index" as s;
+
+$modal-width: 860px;
+$modal-min-width: 320px;
+/* 딤 농도 — 0.1은 어두운 페이지(ilkook3)에서 거의 안 보임. 필요 시 0.4~0.6 권장 */
+$modal-dim: rgba(0, 0, 0, 0.3);
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 40px);
+  background-color: $modal-dim;
+}
+
+.ilkook3Modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, $modal-width);
+  min-width: min(100%, $modal-min-width);
+  max-height: min(90dvh, 900px);
+  overflow: hidden;
+  border-radius: clamp(8px, 0.8vw, 12px);
+  background-color: #f0f1f6;
+  color: s.$color-black;
+  contain: layout style;
+  padding: clamp(16px, 2vw, 30px);
+  gap: clamp(12px, 1.1vw, 16px);
+
+  @include s.md {
+    height: min(600px, 90dvh);
+    max-height: min(600px, 90dvh);
+  }
+}
+
+.header {
+  @include s.flex-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  gap: 24px;
+  background-color: #f0f1f6;
+}
+
+.heading {
+  @include s.flex-column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.brand {
+  margin: 0;
+  @include s.font(20px, 30px, 700);
+  font-family: "Spoqa Han Sans Neo", sans-serif;
+  color: s.$color-black;
+}
+
+.subtitle {
+  margin: 0;
+  @include s.font(20px, 30px, 700);
+  font-family: "Spoqa Han Sans Neo", sans-serif;
+  color: s.$color-blue;
+}
+
+.close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: s.$color-gray-600;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: s.$color-black;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.1vw, 16px);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  @include s.md {
+    /* 헤더 제외 영역만 스크롤 */
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.intro {
+  padding: clamp(14px, 1.8vw, 18px) clamp(16px, 2vw, 20px);
+  border-left: 2px solid s.$color-blue;
+  background-color: s.$color-white;
+
+  p {
+    margin: 0;
+    @include s.font(12px, 16px, 400);
+    line-height: 1.6;
+    color: s.$color-black;
+    font-family: "Spoqa Han Sans Neo", sans-serif;
+    span {
+      @include s.font(12px, 16px, 700);
+    }
+  }
+}
+
+.cards {
+  @include s.flex-column;
+  gap: clamp(8px, 1.2vw, 12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: clamp(12px, 1.3vw, 20px);
+  border: 1px solid #bababa;
+  background-color: s.$color-white;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vw, 12px);
+}
+
+.cardTitle {
+  @include s.font(16px, 24px, 700);
+  font-family: "Spoqa Han Sans Neo", sans-serif;
+  color: s.$color-black;
+}
+
+.cardDivider {
+  height: 1px;
+  background-color: s.$color-b-o20;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(8px, 1.2vw, 12px);
+
+  @include s.md {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.col {
+  @include s.flex-column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    @include s.font(14px, 16px, 700);
+    margin-bottom: 2px;
+    font-family: "Spoqa Han Sans Neo", sans-serif;
+    color: s.$color-black;
+  }
+
+  p {
+    margin: 0;
+    @include s.font(12px, 16px, 400);
+    line-height: 1.5;
+    color: s.$color-gray-700;
+    font-family: "Spoqa Han Sans Neo", sans-serif;
+  }
+}

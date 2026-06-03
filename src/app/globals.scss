@@ -1,3 +1,7 @@
+@use "./styles/index";
+@use "./styles/reset";
+@use "./styles/animations";
+@use "./styles/common";
 @import "tailwindcss";
 
 :root {
@@ -19,8 +23,22 @@
   }
 }
 
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 모달 열릴 때 배경 섹션(차트·박스 애니메이션) 일시 정지 → 합성 부하 감소 */
+body.modal-open .home,
+body.modal-open .home * {
+  animation-play-state: paused !important;
 }
